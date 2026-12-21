@@ -1,0 +1,16 @@
+.root {
+  padding: 12px;
+  color: "[theme:bodyText, default: #323130]";
+  background-color: "[theme:bodyBackground, default: #ffffff]";
+  font-size: 14px;
+}
+.muted { color: "[theme:neutralSecondary, default: #605e5c]"; font-size: 12px; margin-left: 6px; }
+.badge { margin-left: 12px; padding: 2px 8px; background: #fff4ce; color: #323130; }
+.score { font-weight: 600; }
+.group ul { margin: 4px 0 12px; }
+.findings { list-style: none; padding: 0; }
+.findings li { padding: 8px 10px; margin-bottom: 6px; border-left: 4px solid #8a8886; background: #f3f2f1; color: #323130; }
+.critical { border-left-color: #a4262c !important; }
+.high { border-left-color: #d83b01 !important; }
+.medium { border-left-color: #ffb900 !important; }
+.low { border-left-color: #0078d4 !important; }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "spfx-site-permissions-auditor-client-side-solution",
+    "id": "5d1f6a0e-3b7c-4c52-9a41-7e2b8f3c6d10",
+    "version": "0.1.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "Opzsi",
+      "websiteUrl": "https://github.com/opzsi/spfx-site-permissions-auditor",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.2"
+    }
+  },
+  "paths": { "zippedPackage": "solution/spfx-site-permissions-auditor.sppkg" }
+}

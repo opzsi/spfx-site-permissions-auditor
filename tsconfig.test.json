@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "es2019",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "outDir": ".test-build",
+    "rootDir": ".",
+    "types": [],
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/webparts/sitePermissionsAuditor/logic/**/*.ts",
+    "src/webparts/sitePermissionsAuditor/data/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

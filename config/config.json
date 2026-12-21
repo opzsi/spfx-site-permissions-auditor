@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "site-permissions-auditor-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/sitePermissionsAuditor/SitePermissionsAuditorWebPart.js",
+          "manifest": "./src/webparts/sitePermissionsAuditor/SitePermissionsAuditorWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "SitePermissionsAuditorWebPartStrings": "lib/webparts/sitePermissionsAuditor/loc/{locale}.js"
+  }
+}

@@ -13,9 +13,19 @@
       "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
       "group": { "default": "Advanced" },
       "title": { "default": "Site Permissions Auditor" },
-      "description": { "default": "Shows who has access to this site, flags risky sharing, and lists what to fix." },
+      "description": { "default": "Read-only audit of who can access this site: groups, guests, sharing links, broken inheritance, with risk ratings and CSV/JSON export." },
       "officeFabricIconFontName": "Shield",
-      "properties": { "mode": "demo" }
+      "properties": {
+        "mode": "live",
+        "title": "Site Permissions Auditor",
+        "scanLists": true,
+        "scanItems": false,
+        "maxItemsPerList": 5000,
+        "maxFullControl": 5,
+        "flagDirectAssignments": true,
+        "flagBrokenInheritance": true,
+        "defaultMinSeverity": "low"
+      }
     }
   ]
 }

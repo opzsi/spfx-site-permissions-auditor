@@ -1,9 +1,28 @@
+# Dependencies
 node_modules/
+
+# Build output
 lib/
 dist/
 temp/
 release/
-sharepoint/solution/
 .test-build/
+sharepoint/solution/
+sharepoint/debug/
+*.scss.ts
+*.scss.d.ts
+.heft/
+
+# Logs and local tooling
 *.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets and local environment
 .env
+.env.*
+*.pfx
+*.pem
+*.key

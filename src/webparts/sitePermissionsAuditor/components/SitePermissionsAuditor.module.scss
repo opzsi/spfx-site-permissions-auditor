@@ -1,16 +1,66 @@
+// Theme tokens follow the site theme (supportsThemeVariants). Severity colors keep at least 4.5:1 contrast with their text.
 .root {
   padding: 12px;
   color: "[theme:bodyText, default: #323130]";
   background-color: "[theme:bodyBackground, default: #ffffff]";
   font-size: 14px;
+  line-height: 1.45;
 }
-.muted { color: "[theme:neutralSecondary, default: #605e5c]"; font-size: 12px; margin-left: 6px; }
-.badge { margin-left: 12px; padding: 2px 8px; background: #fff4ce; color: #323130; }
-.score { font-weight: 600; }
-.group ul { margin: 4px 0 12px; }
-.findings { list-style: none; padding: 0; }
-.findings li { padding: 8px 10px; margin-bottom: 6px; border-left: 4px solid #8a8886; background: #f3f2f1; color: #323130; }
-.critical { border-left-color: #a4262c !important; }
-.high { border-left-color: #d83b01 !important; }
-.medium { border-left-color: #ffb900 !important; }
-.low { border-left-color: #0078d4 !important; }
+
+.title { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.subheading { margin: 12px 0 4px; font-size: 15px; font-weight: 600; }
+.strong { font-weight: 600; }
+.muted { color: "[theme:bodySubtext, default: #605e5c]"; font-size: 12px; }
+.mutedBlock { display: block; color: "[theme:bodySubtext, default: #605e5c]"; font-size: 12px; }
+.siteLine { margin: 8px 0; word-break: break-word; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+
+.cards {
+  display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 12px;
+}
+.card {
+  display: flex; flex-direction: column; min-width: 96px; padding: 8px 12px;
+  border: 1px solid "[theme:neutralLight, default: #edebe9]"; border-radius: 4px;
+  background-color: "[theme:neutralLighterAlt, default: #faf9f8]";
+}
+.cardValue { font-size: 22px; font-weight: 600; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 12px 0 4px; }
+.search { min-width: 220px; flex: 1 1 220px; }
+.filter { min-width: 180px; }
+.checkbox { padding-bottom: 6px; }
+
+.findings { list-style: none; padding: 0; margin: 8px 0; }
+.finding {
+  padding: 8px 12px; margin-bottom: 8px;
+  border-left: 4px solid #8a8886;
+  background-color: "[theme:neutralLighterAlt, default: #faf9f8]";
+}
+.detail { margin: 4px 0; }
+.fix { margin: 4px 0; }
+.edgeCritical { border-left-color: #a4262c; }
+.edgeHigh { border-left-color: #a33a00; }
+.edgeMedium { border-left-color: #c19c00; }
+.edgeLow { border-left-color: #0078d4; }
+
+.badge {
+  display: inline-block; min-width: 56px; padding: 1px 6px; margin-right: 4px; border-radius: 2px;
+  font-size: 12px; font-weight: 600; text-align: center; text-transform: uppercase;
+}
+.critical { background-color: #a4262c; color: #ffffff; }
+.high { background-color: #a33a00; color: #ffffff; }
+.medium { background-color: #ffb900; color: #201f1e; }
+.low { background-color: #0078d4; color: #ffffff; }
+
+.tag {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 2px; font-size: 11px;
+  background-color: "[theme:neutralLight, default: #edebe9]"; color: "[theme:bodyText, default: #323130]";
+}
+
+.plainList { list-style: none; padding: 0; margin: 4px 0 12px; }
+.plainList li { padding: 4px 0; border-bottom: 1px solid "[theme:neutralLighter, default: #f3f2f1]"; word-break: break-word; }
+.fixList { margin: 8px 0; padding-left: 24px; }
+.fixList li { margin-bottom: 6px; }
+.warnList { margin: 4px 0 0; padding-left: 18px; }
+.section { margin-bottom: 8px; }

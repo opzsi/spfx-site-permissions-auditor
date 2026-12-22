@@ -3,17 +3,34 @@
   "solution": {
     "name": "spfx-site-permissions-auditor-client-side-solution",
     "id": "5d1f6a0e-3b7c-4c52-9a41-7e2b8f3c6d10",
-    "version": "0.1.0.0",
+    "version": "1.0.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
     "developer": {
       "name": "Opzsi",
       "websiteUrl": "https://github.com/opzsi/spfx-site-permissions-auditor",
-      "privacyUrl": "",
-      "termsOfUseUrl": "",
-      "mpnId": "Undefined-1.18.2"
-    }
+      "privacyUrl": "https://github.com/opzsi/spfx-site-permissions-auditor#security-and-privacy",
+      "termsOfUseUrl": "https://github.com/opzsi/spfx-site-permissions-auditor/blob/main/LICENSE",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": { "default": "Read-only audit of SharePoint site permissions and sharing risks." },
+      "longDescription": { "default": "Lists site groups, users, role assignments, guests, everyone links and lists with broken inheritance for the current site, rates the risks, and exports CSV or JSON. Runs with the signed-in user's permissions and requests no extra API access." },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Site Permissions Auditor Feature",
+        "description": "Deploys the Site Permissions Auditor web part.",
+        "id": "0b7f5a52-4c1e-4f0e-9a3d-2f6c1d8e7b41",
+        "version": "1.0.0.0"
+      }
+    ]
   },
-  "paths": { "zippedPackage": "solution/spfx-site-permissions-auditor.sppkg" }
+  "paths": {
+    "zippedPackage": "solution/spfx-site-permissions-auditor.sppkg"
+  }
 }

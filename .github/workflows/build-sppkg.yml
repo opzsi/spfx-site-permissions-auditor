@@ -1,0 +1,82 @@
+name: Build and package SPFx solution
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test, build, package (.sppkg)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node (pinned in .nvmrc, matches package.json engines)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Show tool versions
+        run: node --version && npm --version
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            echo "::warning::package-lock.json is missing; running npm install. Commit the lock file from the 'package-lock' artifact."
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Check versions (package.json vs package-solution.json)
+        run: npm run check:version
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Demo data check
+        run: npm run demo
+
+      - name: Bundle (production)
+        run: npx gulp bundle --ship
+
+      - name: Package solution (production)
+        run: npx gulp package-solution --ship
+
+      - name: Verify package
+        run: |
+          ls -l sharepoint/solution/
+          test -s sharepoint/solution/spfx-site-permissions-auditor.sppkg
+          unzip -l sharepoint/solution/spfx-site-permissions-auditor.sppkg | tail -n 25
+
+      - name: Upload .sppkg
+        uses: actions/upload-artifact@v4
+        with:
+          name: spfx-site-permissions-auditor-sppkg
+          path: sharepoint/solution/spfx-site-permissions-auditor.sppkg
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload resolved package-lock.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: ignore
+          retention-days: 7

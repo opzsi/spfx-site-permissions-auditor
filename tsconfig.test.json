@@ -4,14 +4,17 @@
     "module": "commonjs",
     "moduleResolution": "node",
     "strict": true,
+    "noUnusedLocals": true,
     "outDir": ".test-build",
     "rootDir": ".",
     "types": [],
+    "lib": ["es2019", "dom"],
     "skipLibCheck": true
   },
   "include": [
     "src/webparts/sitePermissionsAuditor/logic/**/*.ts",
     "src/webparts/sitePermissionsAuditor/data/**/*.ts",
+    "src/webparts/sitePermissionsAuditor/services/**/*.ts",
     "tests/**/*.ts"
   ]
 }

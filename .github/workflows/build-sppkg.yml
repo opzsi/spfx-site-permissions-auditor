@@ -40,6 +40,13 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
+      - name: Bootstrap only - print generated lock file
+        if: hashFiles('package-lock.json') != '' && github.event_name != 'pull_request'
+        run: |
+          npm ls eslint-plugin-react-hooks @rushstack/eslint-patch @microsoft/eslint-config-spfx || true
+          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then echo "lock file is committed"; else
+            echo "LOCKFILE-BEGIN"; gzip -9 -c package-lock.json | base64 -w 0; echo; echo "LOCKFILE-END"; fi
+
       - name: Check versions (package.json vs package-solution.json)
         run: npm run check:version
 

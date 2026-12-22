@@ -27,25 +27,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
 
       - name: Show tool versions
         run: node --version && npm --version
 
       - name: Install dependencies
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            echo "::warning::package-lock.json is missing; running npm install. Commit the lock file from the 'package-lock' artifact."
-            npm install --no-audit --no-fund
-          fi
-
-      - name: Bootstrap only - print generated lock file
-        if: hashFiles('package-lock.json') != '' && github.event_name != 'pull_request'
-        run: |
-          npm ls eslint-plugin-react-hooks @rushstack/eslint-patch @microsoft/eslint-config-spfx || true
-          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then echo "lock file is committed"; else
-            echo "LOCKFILE-BEGIN"; gzip -9 -c package-lock.json | base64 -w 0; echo; echo "LOCKFILE-END"; fi
+          npm ci --no-audit --no-fund
 
       - name: Check versions (package.json vs package-solution.json)
         run: npm run check:version
@@ -78,12 +67,3 @@ jobs:
           path: sharepoint/solution/spfx-site-permissions-auditor.sppkg
           if-no-files-found: error
           retention-days: 30
-
-      - name: Upload resolved package-lock.json
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
-          if-no-files-found: ignore
-          retention-days: 7

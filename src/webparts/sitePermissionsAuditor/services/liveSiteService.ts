@@ -208,7 +208,7 @@ export async function loadLiveSnapshot(get: HttpGet, webUrl: string, options: Li
     try {
       const f = (await json("/_api/web/GetFileById('" + x.parsed.itemUniqueId + "')?$select=ServerRelativeUrl")) as { ServerRelativeUrl?: string };
       return f.ServerRelativeUrl ? f.ServerRelativeUrl : 'Item ' + x.parsed.itemUniqueId;
-    } catch (e) {
+    } catch {
       // Folders and list items are not files; fall back to the item id.
       return 'Item ' + x.parsed.itemUniqueId;
     }
